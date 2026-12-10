@@ -12,6 +12,13 @@ DECIDE_TIMEOUT_SECONDS = 8
 def create_app(processor: EventProcessor | None = None) -> FastAPI:
     application = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
+    @application.get("/")
+    async def index() -> dict[str, object]:
+        return {
+            "service": "night-watch",
+            "endpoints": ["/health", "/decide"],
+        }
+
     @application.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
